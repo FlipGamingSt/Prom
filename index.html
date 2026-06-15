@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>PromoControl Mobile</title>
+</head>
+<body>
+<header>
+  <h1>PromoControl Mobile</h1>
+  <small id="cloudState">облако: не настроено</small>
+</header>
+<main>
+  <section id="loginScreen" class="card">
+    <h2>Вход</h2>
+    <label>Логин<input id="login" value="marketer"></label>
+    <label>Пароль<input id="password" type="password" value="marketer"></label>
+    <button id="loginBtn">Войти</button>
+    <p>Тестовые логины: marketer, supervisor, merch_01, merch_02, admin. Пароль совпадает с логином.</p>
+  </section>
+
+  <section id="appScreen" class="hidden">
+    <div class="card">
+      <div><b id="userTitle"></b></div>
+      <div class="row">
+        <button id="syncBtn">Синхронизация</button>
+        <button id="settingsBtn" class="secondary">Supabase</button>
+        <button id="logoutBtn" class="light">Выход</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <input id="keyword" placeholder="Поиск по названию, ID, магазину, комментарию">
+      <div class="grid2">
+        <select id="statusFilter"></select>
+        <select id="materialFilter"></select>
+        <select id="priorityFilter"></select>
+        <select id="sortMode"></select>
+      </div>
+      <div class="row">
+        <button id="applyBtn">Применить</button>
+        <button id="addBtn">Добавить</button>
+        <button id="analyticsBtn" class="secondary">Аналитика</button>
+      </div>
+    </div>
+
+    <div id="list"></div>
+  </section>
+
+  <section id="editScreen" class="card hidden">
+    <h2 id="editTitle">Карточка акции</h2>
+    <label>ID<input id="promo_id" disabled></label>
+    <label>Название<input id="title"></label>
+    <div class="grid2">
+      <label>Тип<select id="material_type"></select></label>
+      <label>Статус<select id="status"></select></label>
+      <label>Приоритет<select id="priority"></select></label>
+      <label>Мерчандайзер<select id="merchandiser_id"></select></label>
+    </div>
+    <div class="grid2">
+      <label>Дата начала<input id="start_date" type="date"></label>
+      <label>Дата окончания<input id="end_date" type="date"></label>
+    </div>
+    <label>Магазины<input id="stores_text"></label>
+    <label>Внутренний комментарий<textarea id="internal_comment"></textarea></label>
+    <label>Внешний комментарий<textarea id="external_comment"></textarea></label>
+    <div class="grid2">
+      <label>Юридическое согласование<select id="legal_flag"><option value="0">Нет</option><option value="1">Да</option></select></label>
+      <label>Ожидает материалы<select id="supply_flag"><option value="0">Нет</option><option value="1">Да</option></select></label>
+    </div>
+    <div class="row">
+      <button id="saveBtn">Сохранить</button>
+      <button id="deleteBtn" class="danger">Удалить</button>
+      <button id="backBtn" class="light">Назад</button>
+    </div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
